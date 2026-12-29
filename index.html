@@ -1,37 +1,207 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Imobiliária Mafe — protótipo Orbit</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#141005;color:#fff}header{padding:28px 20px;text-align:center;background:linear-gradient(160deg,#141005,#facc1533)}h1{margin:6px 0;font-size:34px}.acc{color:#facc15}.sub{opacity:.85}.badge{display:inline-block;border:1px solid #facc15;color:#facc15;padding:4px 10px;border-radius:99px;font-size:13px}
-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:14px}button{background:#ffffff14;color:#fff;border:1px solid #ffffff33;padding:10px 14px;border-radius:12px;cursor:pointer}button.on{background:#facc15;color:#111;font-weight:700}
-main{max-width:760px;margin:auto;padding:0 16px 40px}.card{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:18px;padding:18px;margin:14px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.svc{padding:14px;border:1px solid #facc1555;border-radius:14px;cursor:pointer}.svc.sel{background:#facc15;color:#111;font-weight:700}
-input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ffffff33;background:#00000055;color:#fff}.cta{width:100%;background:#facc15;color:#111;font-weight:800;padding:15px}
-.chat{background:#0b141a;border-radius:16px;padding:14px}.msg{max-width:82%;padding:10px 12px;border-radius:12px;margin:8px 0;background:#1f2c34}.msg.me{margin-left:auto;background:#005c4b}
-.row{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #ffffff1a;padding:12px 0}.stamp{display:inline-flex;width:38px;height:38px;border:2px dashed #facc15;border-radius:50%;align-items:center;justify-content:center;margin:3px}.stamp.full{background:#facc15;color:#111}
-.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kpi div{background:#ffffff0d;padding:16px;border-radius:14px;text-align:center}.kpi b{font-size:26px;color:#facc15;display:block}small{opacity:.7}
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Imobiliária Mafe — Protótipo Orbit | Qualificação de leads no WhatsApp</title>
+<meta name="description" content="Protótipo Orbit para a Imobiliária Mafe, Barueri: qualificação interativa, WhatsApp simulado e CRM do dono.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Manrope,system-ui,sans-serif;background:#0d1713;color:#f3ecdd}
+a{color:inherit}img{display:block;max-width:100%}.wrap{max-width:1220px;margin:auto;padding:0 22px}
+.top{position:fixed;inset:0 0 auto;z-index:50;background:linear-gradient(#0d1713e8,#0d171300);backdrop-filter:blur(8px)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{display:flex;gap:12px;align-items:center;text-decoration:none}.mark{width:44px;height:44px;border:1px solid #c9a45c;border-radius:50%;display:grid;place-items:center;font-family:Fraunces,serif;font-size:24px;color:#e8c87e}
+.logo b{font-family:Fraunces,serif;font-size:23px;letter-spacing:.04em}.logo small{display:block;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#cdbd97}
+.links{display:flex;gap:8px}.links a,.tab{border:1px solid #ffffff33;background:#ffffff10;color:#fff;padding:10px 15px;border-radius:999px;text-decoration:none;font-weight:700;font-size:13px;cursor:pointer}
+.links a:hover,.tab.on{background:#c9a45c;color:#172118;border-color:#c9a45c}
+.hero{min-height:100svh;position:relative;display:flex;align-items:flex-end;padding:130px 0 54px;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#08110dd9 0%,#08110d99 48%,#08110d22),linear-gradient(0deg,#0d1713,transparent 45%),url(assets/hero.jpg) center/cover;z-index:-1}
+.eyebrow{letter-spacing:.3em;text-transform:uppercase;font-size:11px;color:#e8c87e;font-weight:800}
+h1,h2{font-family:Fraunces,serif;font-weight:650;line-height:.98;margin:14px 0}h1{font-size:clamp(48px,8vw,104px);max-width:850px}h2{font-size:clamp(36px,5vw,62px)}
+.lead{font-size:clamp(17px,2vw,21px);line-height:1.6;color:#e9e0ca;max-width:650px}
+.cta{display:inline-flex;background:#c9a45c;color:#172118;padding:16px 24px;border-radius:999px;font-weight:800;text-decoration:none;margin-top:26px;font-size:16px}
+.ghost{background:transparent;color:#fff;border:1px solid #ffffff66}
+.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:40px;align-items:end;width:100%}
+.fact{background:#f3ecdd;color:#172118;border-radius:24px;padding:24px;box-shadow:0 30px 70px #0008}
+.fact h3{margin:0 0 14px;font-family:Fraunces,serif;font-size:25px}.fact p{margin:8px 0;line-height:1.5;color:#435047}
+section{padding:92px 0}.cream{background:#f3ecdd;color:#172118}.muted{color:#5b685e;line-height:1.65}
+.qual{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.panel{background:#fffdf7;border:1px solid #ddd0b4;border-radius:30px;padding:30px;box-shadow:0 24px 60px #5c4a2018}
+.progress{height:6px;background:#e7dcc2;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;width:16%;background:#9a7a35;transition:.4s}
+.step h3{font-family:Fraunces,serif;font-size:32px;margin:22px 0 8px}.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.opt{border:1.5px solid #d8c9a6;background:#fff;border-radius:18px;padding:18px;text-align:left;font:inherit;font-weight:800;cursor:pointer;color:#172118}
+.opt small{display:block;color:#6b766d;font-weight:600;margin-top:5px;line-height:1.4}.opt:hover{border-color:#9a7a35;background:#f7ecd2;transform:translateY(-2px)}
+input[type=range]{width:100%;accent-color:#9a7a35;height:36px}.price{font-family:Fraunces,serif;font-size:42px}
+input[type=text],input[type=tel]{width:100%;padding:16px;border:1.5px solid #d8c9a6;border-radius:14px;font:inherit;margin:8px 0;background:#fff;color:#172118}
+.btn{background:#172118;color:#f3ecdd;border:0;padding:15px 22px;border-radius:999px;font-weight:800;cursor:pointer;font:inherit}.btn.gold{background:#c9a45c;color:#172118}
+.score{display:flex;align-items:center;gap:20px;background:#172118;color:#f3ecdd;border-radius:22px;padding:22px;margin:20px 0}
+.ring{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#c9a45c var(--p,0%),#ffffff22 0);flex:none}.ring span{background:#172118;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-family:Fraunces,serif;font-size:26px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.card{background:#fff;border-radius:24px;overflow:hidden;color:#172118;box-shadow:0 16px 40px #0002}.card img{height:220px;width:100%;object-fit:cover}.card div{padding:20px}.card h3{margin:4px 0;font-family:Fraunces,serif;font-size:25px}.tag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9a7a35;font-weight:800}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.phone{width:min(390px,100%);margin:auto;background:#0b141a;border-radius:42px;padding:12px;box-shadow:0 35px 80px #0009}
+.screen{background:#ece5dd;border-radius:34px;overflow:hidden;color:#111b21;min-height:620px;display:flex;flex-direction:column}
+.wa-head{background:#075e54;color:#fff;padding:18px;display:flex;gap:12px;align-items:center}.avatar{width:44px;height:44px;border-radius:50%;background:#c9a45c;display:grid;place-items:center;font-family:Fraunces,serif;font-size:22px;color:#172118}
+.chat{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1;background-image:radial-gradient(#00000010 1px,transparent 1px);background-size:18px 18px}
+.bubble{max-width:86%;padding:12px 14px;border-radius:16px;line-height:1.45;font-size:14.5px;box-shadow:0 1px 2px #0002}
+.in{background:#fff;align-self:flex-start;border-top-left-radius:4px}.out{background:#d9fdd3;align-self:flex-end;border-top-right-radius:4px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 14px}.quick button{border:1px solid #25d366;background:#fff;color:#075e54;border-radius:999px;padding:9px 12px;font-weight:700;cursor:pointer}
+.crm{background:#101d17;border:1px solid #ffffff1f;border-radius:30px;padding:28px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}.kpi{background:#ffffff0d;border:1px solid #ffffff1a;border-radius:20px;padding:20px}.kpi b{font-family:Fraunces,serif;font-size:38px;display:block;color:#e8c87e}.kpi span{color:#c9c2ae;font-size:13px}
+.kanban{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.col{background:#ffffff08;border-radius:20px;padding:16px;min-height:250px}.col h4{margin:0 0 14px;color:#e8c87e;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+.leadcard{background:#f3ecdd;color:#172118;border-radius:16px;padding:14px;margin-bottom:10px;font-size:13.5px;line-height:1.45}.leadcard b{display:block;font-size:15px}.pill{display:inline-block;background:#dcead9;color:#245c2e;border-radius:999px;padding:3px 8px;font-weight:800;font-size:11px;margin-top:7px}.pill.hot{background:#f6d9c8;color:#8a3b12}
+.bars{display:grid;gap:12px;margin-top:20px}.bar{display:grid;grid-template-columns:170px 1fr 42px;gap:12px;align-items:center;font-size:13px}.bar i{height:12px;background:#ffffff18;border-radius:99px;overflow:hidden}.bar em{display:block;height:100%;background:linear-gradient(90deg,#9a7a35,#e8c87e)}
+.gallery{display:grid;grid-template-columns:1.3fr .7fr .7fr;gap:16px}.gallery img{height:252px;width:100%;object-fit:cover;border-radius:26px}.gallery img:first-child{height:520px;grid-row:span 2}
+.note{font-size:12.5px;color:#a99f86;line-height:1.6}.cream .note{color:#6b766d}
+footer{padding:54px 0;border-top:1px solid #ffffff22}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+@media(max-width:860px){.links{display:none}.hero-grid,.qual,.split{grid-template-columns:1fr}.cards,.kpis,.kanban{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:1fr 1fr}.gallery img:first-child{grid-column:span 2;height:340px}.gallery img{height:220px}section{padding:64px 0}.hero{padding-top:110px}}
+@media(max-width:540px){.opts,.cards,.kpis,.kanban{grid-template-columns:1fr}.panel{padding:22px}.bar{grid-template-columns:110px 1fr 34px}}
 </style></head><body>
-<header><div style="font-size:52px">🏠</div><span class="badge">Protótipo Orbit · Captação de leads organizada no WhatsApp</span><h1>Imobiliária Mafe</h1><p class="sub">Barueri · Av. Trindade 254 Sl 17<br> · WhatsApp 11 96412-8192</p></header>
-<nav><button class="on" onclick="tab('cliente',this)">Cliente</button><button onclick="tab('dono',this)">Dono</button><button onclick="tab('whats',this)">WhatsApp</button><button onclick="tab('dash',this)">Dashboard</button></nav>
+<header class="top"><div class="wrap nav"><a class="logo" href="#"><span class="mark">M</span><span><b>MAFE</b><small>Consultoria imobiliária</small></span></a>
+<nav class="links"><a href="#qualificar">Qualificar lead</a><a href="#whatsapp">WhatsApp</a><a href="#dono">Painel do dono</a></nav></div></header>
 <main>
-<section id="cliente"><div class="card"><h2>Quero um imóvel</h2><div class="grid" id="svcs"></div>
-<input id="nome" placeholder="Seu nome"><input id="tel" placeholder="Seu WhatsApp">
-<select id="quando"><option>Hoje</option><option>Amanhã de manhã</option><option>Amanhã à tarde</option><option>Sábado</option></select>
-<textarea id="obs" placeholder="Detalhe do pedido (ex.: modelo, bairro, objetivo)"></textarea>
-<button class="cta" onclick="enviar()">Enviar pedido →</button><p id="ok"></p></div>
-<div class="card"><h3>⭐ Fidelidade</h3><div id="stamps"></div><small>Selinho a cada atendimento confirmado. Benefício definido pela casa (exemplo na demo).</small></div></section>
-<section id="dono" hidden><div class="card"><h2>Painel do dono — fila de hoje</h2><div id="fila"></div></div></section>
-<section id="whats" hidden><div class="card chat"><h2>💬 WhatsApp automático</h2><div id="chat"></div><button onclick="responder()">Cliente responde: “Confirmado!”</button></div></section>
-<section id="dash" hidden><div class="card"><h2>Dashboard da semana <small>(números fictícios da demo)</small></h2><div class="kpi"><div><b id="k1">23</b>pedidos</div><div><b>87%</b>confirmados</div><div><b>9</b>retornos lembrados</div></div><p>Fluxo: cliente pede pelo link → cai organizado aqui → confirmação e lembrete no WhatsApp → retorno programado, sem conversa solta.</p></div></section>
-<p style="text-align:center"><small>Protótipo demonstrativo feito pela Orbit para Imobiliária Mafe. Nenhuma mensagem real é enviada.</small></p>
-</main><script>
-const SVCS=["Compra", "Venda", "Locação", "Avaliação de imóvel"];let sel=SVCS[0],stamps=3;
-let fila=[{n:"Maria (demo)",s:SVCS[0],st:"Novo"},{n:"Carlos (demo)",s:SVCS[1]||SVCS[0],st:"Confirmado"}];
-function tab(id,b){document.querySelectorAll('section').forEach(s=>s.hidden=s.id!=id);document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
-function drawSvcs(){svcs.innerHTML=SVCS.map(s=>`<div class="svc ${s==sel?'sel':''}" onclick="sel='${s}';drawSvcs()">${s}</div>`).join('')}
-function drawFila(){filaEl=document.getElementById('fila');filaEl.innerHTML=fila.map((f,i)=>`<div class="row"><span><b>${f.n}</b><br>${f.s} · ${f.st}</span><button onclick="avancar(${i})">Avançar →</button></div>`).join('')||'Fila vazia'}
-function avancar(i){const ordem=["Novo","Confirmado","Em atendimento","Concluído"];let j=ordem.indexOf(fila[i].st);if(j<3)fila[i].st=ordem[j+1];if(fila[i].st=="Concluído"){stamps=Math.min(8,stamps+1);drawStamps()}drawFila()}
-function drawStamps(){stampsEl=document.getElementById('stamps');stampsEl.innerHTML=Array.from({length:8},(_,i)=>`<span class="stamp ${i<stamps?'full':''}">${i<stamps?'★':i+1}</span>`).join('')}
-function enviar(){let n=nome.value||"Cliente";fila.unshift({n,s:sel+" · "+quando.value,st:"Novo"});drawFila();document.getElementById('k1').textContent=+document.getElementById('k1').textContent+1;
-chat.innerHTML=`<div class="msg">Oi, ${n}! Aqui é da Imobiliária Mafe 👋 Recebemos seu pedido: <b>${sel}</b> (${quando.value}). Já confirmamos por aqui e te lembramos antes, tá?</div>`;
-ok.textContent="✅ Pedido enviado! Veja nas abas Dono e WhatsApp como ele chega organizado."}
-function responder(){chat.innerHTML+=`<div class="msg me">Confirmado! 👍</div><div class="msg">Perfeito! Te esperamos. Qualquer mudança é só chamar aqui.</div>`;if(fila[0]){fila[0].st="Confirmado";drawFila()}}
-drawSvcs();drawFila();drawStamps();
-chat.innerHTML=`<div class="msg">Oi! Aqui é da Imobiliária Mafe. Seu horário está chegando — confirma pra gente? Responda <b>SIM</b> 👍</div>`;
+<div class="hero"><div class="wrap hero-grid"><div>
+<p class="eyebrow">Barueri · Bethaville I</p>
+<h1>O interessado certo, antes da primeira conversa.</h1>
+<p class="lead">Em vez de receber um “oi, tem imóvel?” e começar do zero, a Mafe recebe o lead já qualificado: intenção, bairro, tipo, faixa de valor e prazo — organizado no WhatsApp e no CRM.</p>
+<a class="cta" href="#qualificar">Testar a qualificação</a> <a class="cta ghost" href="#dono">Ver como o dono enxerga</a>
+<p class="note" style="margin-top:18px">Protótipo Orbit de demonstração. Fotos ilustrativas do Pexels — não são imóveis da Mafe.</p>
+</div>
+<aside class="fact"><h3>Imobiliária Mafe</h3>
+<p><strong>Av. Trindade, 254 — Sala 17</strong><br>Bethaville I, Barueri/SP · 06404-326</p>
+<p><strong>(11) 96412-8192</strong></p>
+<p>Segunda a sexta, das 9h às 18h<br><span style="font-size:13px">Endereço, telefone e horário da ficha pública (Places).</span></p>
+</aside></div></div>
+
+<section class="cream" id="qualificar"><div class="wrap qual">
+<div><p class="eyebrow" style="color:#9a7a35">Experiência do cliente</p><h2>Não é formulário.<br>É uma conversa guiada.</h2>
+<p class="muted">Cada toque responde uma pergunta que o corretor faria de qualquer jeito — só que antes, sem ocupar ninguém. No fim, o sistema calcula a temperatura do lead e monta a mensagem pronta para o WhatsApp da Mafe.</p>
+<div class="tabs"><button class="tab on" onclick="go('#qualificar')">Cliente</button><button class="tab" onclick="go('#whatsapp')">WhatsApp simulado</button><button class="tab" onclick="go('#dono')">Dono / CRM</button></div>
+<p class="note" style="margin-top:26px">Bairros citados são reais de Barueri. Imóveis e leads exibidos são de demonstração.</p></div>
+<div class="panel" aria-live="polite"><div class="progress"><i id="bar"></i></div><div id="steps"></div></div>
+</div>
+<div class="wrap"><h2 style="margin-top:80px">Opções que combinam com o perfil</h2><p class="muted">Cartões de demonstração para mostrar o encaixe automático — no produto real, entram os imóveis da carteira da Mafe.</p>
+<div class="cards" id="matches"></div></div>
+</section>
+
+<section id="whatsapp"><div class="wrap split">
+<div><p class="eyebrow">WhatsApp simulado</p><h2>A conversa chega mastigada.</h2>
+<p class="lead">O cliente confirma em um toque. A automação responde na hora, agenda a visita e avisa o corretor com o resumo completo — mesmo fora do horário comercial.</p>
+<div class="bars">
+<div class="bar"><span>Resposta imediata</span><i><em style="width:96%"></em></i><b>24h</b></div>
+<div class="bar"><span>Lead com perfil</span><i><em style="width:88%"></em></i><b>88%</b></div>
+<div class="bar"><span>Follow-up automático</span><i><em style="width:76%"></em></i><b>D+1</b></div>
+</div><p class="note" style="margin-top:16px">Percentuais ilustrativos do painel fictício. Nenhuma mensagem real é enviada nesta demo.</p></div>
+<div class="phone"><div class="screen">
+<div class="wa-head"><span class="avatar">M</span><div><b>Imobiliária Mafe</b><br><small>online · responde na hora</small></div></div>
+<div class="chat" id="chat"></div><div class="quick" id="quick"></div>
+</div></div>
+</div></section>
+
+<section id="dono" style="padding-top:20px"><div class="wrap">
+<p class="eyebrow">Painel do dono · dados fictícios</p><h2>Quem está quente, quem esfriou,<br>quem precisa de retorno hoje.</h2>
+<div class="crm">
+<div class="kpis">
+<div class="kpi"><b id="kLeads">47</b><span>leads qualificados na semana</span></div>
+<div class="kpi"><b>9</b><span>quentes aguardando corretor</span></div>
+<div class="kpi"><b>3,2 min</b><span>tempo médio até a 1ª resposta</span></div>
+<div class="kpi"><b>14</b><span>visitas agendadas pela automação</span></div>
+</div>
+<div class="kanban" id="kanban"></div>
+<h3 style="font-family:Fraunces,serif;font-size:28px;margin:34px 0 4px">De onde vêm os leads</h3>
+<div class="bars">
+<div class="bar"><span>Instagram</span><i><em style="width:82%"></em></i><b>82</b></div>
+<div class="bar"><span>Google</span><i><em style="width:64%"></em></i><b>64</b></div>
+<div class="bar"><span>Portais</span><i><em style="width:45%"></em></i><b>45</b></div>
+<div class="bar"><span>Indicação</span><i><em style="width:31%"></em></i><b>31</b></div>
+</div>
+<p class="note" style="margin-top:20px">Dashboard fictício de demonstração. No produto real, os números vêm das conversas e visitas da própria Mafe.</p>
+</div></div></section>
+
+<section class="cream"><div class="wrap">
+<p class="eyebrow" style="color:#9a7a35">Barueri de verdade</p><h2>Do Bethaville ao Alphaville,<br>sem perder ninguém no caminho.</h2>
+<div class="gallery" style="margin-top:36px">
+<img src="assets/casa.jpg" alt="Casa moderna ao entardecer, foto ilustrativa Pexels">
+<img src="assets/sala.jpg" alt="Sala de apartamento, foto ilustrativa Pexels">
+<img src="assets/cozinha.jpg" alt="Cozinha planejada, foto ilustrativa Pexels">
+<img src="assets/quarto.jpg" alt="Quarto, foto ilustrativa Pexels">
+<img src="assets/apt2.jpg" alt="Apartamento decorado, foto ilustrativa Pexels">
+</div>
+<p class="note" style="margin-top:16px">Fotos: Pexels (ilustrativas). Identidade visual proposta pela Orbit — não localizamos logo, Instagram ou fotos oficiais da Mafe nas fichas públicas consultadas.</p>
+</div></section>
+</main>
+<footer><div class="wrap" style="display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap">
+<div><b style="font-family:Fraunces,serif;font-size:24px">Imobiliária Mafe</b><p class="note">Av. Trindade, 254 — Sala 17, Bethaville I, Barueri/SP<br>(11) 96412-8192 · Seg a sex, 9h às 18h</p></div>
+<p class="note">Protótipo criado pela Orbit para demonstração.<br>Leads, imóveis, métricas e conversas são fictícios.</p>
+</div></footer>
+<script>
+const $=s=>document.querySelector(s);
+function go(h){document.querySelector(h).scrollIntoView({behavior:'smooth'})}
+const state={intencao:'',bairro:'',tipo:'',valor:650000,prazo:''};
+const money=v=>'R$ '+Number(v).toLocaleString('pt-BR');
+const steps=[
+ {k:'intencao',q:'O que você procura?',s:'A primeira resposta já separa comprador, locatário e proprietário.',opts:[['Comprar','Quero sair do aluguel ou investir'],['Alugar','Preciso de um lugar para morar'],['Vender meu imóvel','Quero avaliação e divulgação'],['Só pesquisando','Quero entender preços da região']]},
+ {k:'bairro',q:'Em qual região de Barueri?',s:'Bairros reais onde a busca acontece todos os dias.',opts:[['Bethaville I','Perto da Av. Trindade'],['Alphaville','Condomínios e alto padrão'],['Aldeia de Barueri','Casas e sobrados'],['Centro / Jardim Tupanci','Praticidade e transporte'],['Parque Viana','Custo-benefício'],['Ainda não sei','Quero sugestões da Mafe']]},
+ {k:'tipo',q:'Qual tipo de imóvel?',s:'Isso define quais opções a automação separa para você.',opts:[['Apartamento','2 ou 3 dormitórios'],['Casa / sobrado','Mais espaço e quintal'],['Sala comercial','Para empresa ou consultório'],['Terreno','Para construir ou investir']]},
+ {k:'valor',q:'Qual faixa de investimento?',s:'Arraste até o teto confortável. Sem compromisso.',range:true},
+ {k:'prazo',q:'Quando pretende decidir?',s:'O prazo é o que separa curiosidade de oportunidade.',opts:[['Nos próximos 30 dias','Estou pronto para visitar'],['Em 1 a 3 meses','Comparando opções'],['Mais de 3 meses','Planejando com calma'],['Sem prazo','Só quero acompanhar']]},
+];
+let cur=0;
+function render(){
+ $('#bar').style.width=((cur+1)/(steps.length+1)*100)+'%';
+ if(cur<steps.length){
+  const st=steps[cur];
+  $('#steps').innerHTML='<div class="step"><p class="tag">Pergunta '+(cur+1)+' de '+steps.length+'</p><h3>'+st.q+'</h3><p class="muted">'+st.s+'</p>'+
+   (st.range?'<p class="price" id="pv">'+money(state.valor)+'</p><input type="range" min="250000" max="2500000" step="50000" value="'+state.valor+'" oninput="state.valor=this.value;document.getElementById(\'pv\').textContent=money(this.value)"><button class="btn gold" onclick="cur++;render()">Continuar</button>'
+   :'<div class="opts">'+st.opts.map(o=>'<button class="opt" onclick="pick(\''+st.k+'\',\''+o[0]+'\')">'+o[0]+'<small>'+o[1]+'</small></button>').join('')+'</div>')+
+   (cur?'<p><button class="btn" style="background:#eee3cb;color:#172118" onclick="cur--;render()">Voltar</button></p>':'')+'</div>';
+ } else {
+  const score=calc();
+  $('#steps').innerHTML='<div class="step"><p class="tag">Perfil montado</p><h3>'+state.intencao+' · '+state.tipo+'</h3>'+
+  '<p class="muted">'+state.bairro+' · até '+money(state.valor)+' · '+state.prazo.toLowerCase()+'</p>'+
+  '<div class="score"><div class="ring" style="--p:'+score+'%"><span>'+score+'</span></div><div><b>'+(score>=75?'Lead quente':score>=50?'Lead morno':'Lead em nutrição')+'</b><p style="margin:6px 0;color:#d8cfb6;line-height:1.5">É assim que o corretor recebe: com prioridade, não como mais um “oi” perdido na lista.</p></div></div>'+
+  '<input type="text" id="nome" placeholder="Seu nome (para a demo)"><input type="tel" id="fone" placeholder="Seu WhatsApp (para a demo)">'+
+  '<button class="btn gold" onclick="finish()">Enviar para o WhatsApp simulado</button> '+
+  '<button class="btn" style="background:#eee3cb;color:#172118" onclick="cur=0;render()">Refazer</button>'+
+  '<p class="note">Demo: nada é enviado de verdade e nenhum dado sai desta página.</p></div>';
+ }
+ renderMatches();
+}
+function pick(k,v){state[k]=v;cur++;render()}
+function calc(){let s=35;if(state.intencao==='Comprar'||state.intencao==='Vender meu imóvel')s+=20;if(state.prazo.includes('30 dias'))s+=30;else if(state.prazo.includes('1 a 3'))s+=18;if(state.bairro!=='Ainda não sei')s+=10;if(state.valor>=500000)s+=5;return Math.min(s,98)}
+const demo=[
+ {img:'assets/apt.jpg',b:'Bethaville I',t:'Apartamento 2 dorm. com varanda',p:585000,m:'68 m² · 1 vaga · lazer completo'},
+ {img:'assets/casa.jpg',b:'Aldeia de Barueri',t:'Casa 3 suítes com quintal',p:1290000,m:'210 m² · 4 vagas · piscina'},
+ {img:'assets/apt2.jpg',b:'Alphaville',t:'Apartamento 3 dorm. mobiliado',p:940000,m:'92 m² · 2 vagas · vista livre'},
+];
+function renderMatches(){
+ const list=[...demo].sort((a,b)=>Math.abs(a.p-state.valor)-Math.abs(b.p-state.valor));
+ $('#matches').innerHTML=list.map(d=>'<article class="card"><img src="'+d.img+'" alt="Foto ilustrativa Pexels de imóvel de demonstração"><div><span class="tag">'+d.b+' · demo</span><h3>'+d.t+'</h3><p class="muted">'+d.m+'</p><b style="font-family:Fraunces,serif;font-size:26px">'+money(d.p)+'</b><p><button class="btn" onclick="askVisit(\''+d.t+'\')">Quero visitar</button></p></div></article>').join('');
+}
+let leads=[
+ {n:'Mariana S.',d:'Comprar · Bethaville I · até R$ 650 mil',s:92,c:0},
+ {n:'Carlos E.',d:'Alugar · Centro · 2 dorm.',s:74,c:0},
+ {n:'Família Prado',d:'Comprar · Aldeia · casa 3 suítes',s:88,c:1},
+ {n:'Juliana R.',d:'Vender · Parque Viana · avaliação',s:81,c:1},
+ {n:'Roberto M.',d:'Comprar · Alphaville · até R$ 1,2 mi',s:95,c:2},
+ {n:'Ana Paula',d:'Comprar · Jardim Tupanci',s:67,c:2},
+ {n:'Investidor demo',d:'Terreno · Bethaville',s:90,c:3},
+];
+const cols=['Novos qualificados','Em conversa','Visita agendada','Proposta'];
+function renderKanban(){
+ $('#kanban').innerHTML=cols.map((c,i)=>'<div class="col"><h4>'+c+'</h4>'+(leads.filter(l=>l.c===i).map(l=>'<div class="leadcard"><b>'+l.n+'</b>'+l.d+'<br><span class="pill '+(l.s>=85?'hot':'')+'">Score '+l.s+(l.s>=85?' · quente':'')+'</span></div>').join('')||'<p class="note">Nenhum lead aqui agora.</p>')+'</div>').join('');
+}
+function bubble(txt,cls){const d=document.createElement('div');d.className='bubble '+(cls||'in');d.textContent=txt;$('#chat').appendChild(d)}
+function quick(opts){$('#quick').innerHTML=opts.map(o=>'<button onclick="reply(this.textContent)">'+o+'</button>').join('')}
+function seedChat(){$('#chat').innerHTML='';bubble('Olá! Aqui é a Mafe, de Barueri. Para eu já separar as melhores opções, me conta: você quer comprar, alugar ou vender?');quick(['Quero comprar','Quero alugar','Quero vender'])}
+function reply(t){bubble(t,'out');quick([]);setTimeout(()=>{bubble('Perfeito. Já registrei seu perfil e avisei o corretor responsável. Quer que eu agende uma visita esta semana?');quick(['Agendar visita','Ver mais opções','Falar com corretor'])},650)}
+function finish(){
+ const nome=$('#nome').value.trim()||'Visitante da demo';
+ const score=calc();
+ leads.unshift({n:nome,d:state.intencao+' · '+state.bairro+' · até '+money(state.valor),s:score,c:0});
+ $('#kLeads').textContent=48;renderKanban();
+ $('#chat').innerHTML='';
+ bubble('Olá, Mafe! Sou '+nome+'. Quero '+state.intencao.toLowerCase()+': '+state.tipo.toLowerCase()+' em '+state.bairro+', até '+money(state.valor)+'. Prazo: '+state.prazo.toLowerCase()+'.','out');
+ setTimeout(()=>{bubble('Recebido, '+nome.split(' ')[0]+'! Seu perfil entrou na fila prioritária (score '+score+'). Um corretor assume daqui — e eu já separei opções no seu perfil. Quer agendar uma visita?');quick(['Agendar visita','Ver opções','Falar com corretor'])},700);
+ go('#whatsapp');
+}
+function askVisit(t){$('#chat').innerHTML='';bubble('Tenho interesse em visitar: '+t+' (imóvel de demonstração).','out');setTimeout(()=>{bubble('Ótima escolha. Tenho horários amanhã às 10h ou sábado às 11h. Qual prefere?');quick(['Amanhã às 10h','Sábado às 11h','Outro horário'])},650);go('#whatsapp')}
+render();renderKanban();seedChat();
 </script></body></html>
